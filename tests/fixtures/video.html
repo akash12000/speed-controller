@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Tempo video fixture</title>
+<style>
+  body { margin: 0; padding: 24px; background: #18221d; color: #e8f4ec; font-family: system-ui; }
+  video { display: block; width: 480px; max-width: 90vw; margin-bottom: 20px; }
+  input, [contenteditable] { display: block; padding: 12px; margin-top: 8px; }
+</style>
+<h1>Local video fixture</h1>
+<video id="primary" src="/sample.mp4" controls muted loop playsinline></video>
+<label>Text field <input id="editable" value="Write here"></label>
+<div id="rich-editable" contenteditable="true">Editable paragraph</div>
+<div id="shadow-host"></div>
+</html>

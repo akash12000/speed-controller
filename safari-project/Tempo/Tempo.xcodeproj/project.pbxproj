@@ -1,0 +1,613 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3802D12D308F1B6D00C5B2BE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3802D12C308F1B6D00C5B2BE /* AppDelegate.swift */; };
+		3802D131308F1B6D00C5B2BE /* Main.html in Resources */ = {isa = PBXBuildFile; fileRef = 3802D12F308F1B6D00C5B2BE /* Main.html */; };
+		3802D133308F1B6D00C5B2BE /* Icon.png in Resources */ = {isa = PBXBuildFile; fileRef = 3802D132308F1B6D00C5B2BE /* Icon.png */; };
+		3802D135308F1B6D00C5B2BE /* Style.css in Resources */ = {isa = PBXBuildFile; fileRef = 3802D134308F1B6D00C5B2BE /* Style.css */; };
+		3802D137308F1B6D00C5B2BE /* Script.js in Resources */ = {isa = PBXBuildFile; fileRef = 3802D136308F1B6D00C5B2BE /* Script.js */; };
+		3802D139308F1B6D00C5B2BE /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3802D138308F1B6D00C5B2BE /* ViewController.swift */; };
+		3802D13C308F1B6D00C5B2BE /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 3802D13A308F1B6D00C5B2BE /* Main.storyboard */; };
+		3802D13E308F1B6D00C5B2BE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3802D13D308F1B6D00C5B2BE /* Assets.xcassets */; };
+		3802D145308F1B6D00C5B2BE /* Tempo Extension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3802D144308F1B6D00C5B2BE /* Tempo Extension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		3802D14A308F1B6D00C5B2BE /* SafariWebExtensionHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3802D149308F1B6D00C5B2BE /* SafariWebExtensionHandler.swift */; };
+		3802D15F308F1B6D00C5B2BE /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = 3802D156308F1B6D00C5B2BE /* popup.js */; };
+		3802D160308F1B6D00C5B2BE /* background.js in Resources */ = {isa = PBXBuildFile; fileRef = 3802D157308F1B6D00C5B2BE /* background.js */; };
+		3802D161308F1B6D00C5B2BE /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = 3802D158308F1B6D00C5B2BE /* popup.html */; };
+		3802D162308F1B6D00C5B2BE /* icons in Resources */ = {isa = PBXBuildFile; fileRef = 3802D159308F1B6D00C5B2BE /* icons */; };
+		3802D163308F1B6D00C5B2BE /* manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 3802D15A308F1B6D00C5B2BE /* manifest.json */; };
+		3802D164308F1B6D00C5B2BE /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = 3802D15B308F1B6D00C5B2BE /* popup.css */; };
+		3802D165308F1B6D00C5B2BE /* service-worker.js in Resources */ = {isa = PBXBuildFile; fileRef = 3802D15C308F1B6D00C5B2BE /* service-worker.js */; };
+		3802D166308F1B6D00C5B2BE /* content.js in Resources */ = {isa = PBXBuildFile; fileRef = 3802D15D308F1B6D00C5B2BE /* content.js */; };
+		3802D167308F1B6D00C5B2BE /* shared.js in Resources */ = {isa = PBXBuildFile; fileRef = 3802D15E308F1B6D00C5B2BE /* shared.js */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3802D146308F1B6D00C5B2BE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3802D121308F1B6D00C5B2BE /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3802D143308F1B6D00C5B2BE;
+			remoteInfo = "Tempo Extension";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3802D151308F1B6D00C5B2BE /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			dstPath = "";
+			dstSubfolder = PlugIns;
+			files = (
+				3802D145308F1B6D00C5B2BE /* Tempo Extension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		3802D129308F1B6D00C5B2BE /* Tempo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Tempo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3802D12C308F1B6D00C5B2BE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		3802D130308F1B6D00C5B2BE /* Base */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = Base; path = Base.lproj/Main.html; sourceTree = "<group>"; };
+		3802D132308F1B6D00C5B2BE /* Icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon.png; sourceTree = "<group>"; };
+		3802D134308F1B6D00C5B2BE /* Style.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = Style.css; sourceTree = "<group>"; };
+		3802D136308F1B6D00C5B2BE /* Script.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Script.js; sourceTree = "<group>"; };
+		3802D138308F1B6D00C5B2BE /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
+		3802D13B308F1B6D00C5B2BE /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		3802D13D308F1B6D00C5B2BE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3802D13F308F1B6D00C5B2BE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3802D144308F1B6D00C5B2BE /* Tempo Extension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = "Tempo Extension.appex"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3802D149308F1B6D00C5B2BE /* SafariWebExtensionHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SafariWebExtensionHandler.swift; sourceTree = "<group>"; };
+		3802D14B308F1B6D00C5B2BE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3802D156308F1B6D00C5B2BE /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = popup.js; path = ../../../extension/popup.js; sourceTree = "<group>"; };
+		3802D157308F1B6D00C5B2BE /* background.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = background.js; path = ../../../extension/background.js; sourceTree = "<group>"; };
+		3802D158308F1B6D00C5B2BE /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = popup.html; path = ../../../extension/popup.html; sourceTree = "<group>"; };
+		3802D159308F1B6D00C5B2BE /* icons */ = {isa = PBXFileReference; lastKnownFileType = folder; name = icons; path = ../../../extension/icons; sourceTree = "<group>"; };
+		3802D15A308F1B6D00C5B2BE /* manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = manifest.json; path = ../../../extension/manifest.json; sourceTree = "<group>"; };
+		3802D15B308F1B6D00C5B2BE /* popup.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; name = popup.css; path = ../../../extension/popup.css; sourceTree = "<group>"; };
+		3802D15C308F1B6D00C5B2BE /* service-worker.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "service-worker.js"; path = "../../../extension/service-worker.js"; sourceTree = "<group>"; };
+		3802D15D308F1B6D00C5B2BE /* content.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = content.js; path = ../../../extension/content.js; sourceTree = "<group>"; };
+		3802D15E308F1B6D00C5B2BE /* shared.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = shared.js; path = ../../../extension/shared.js; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3802D126308F1B6D00C5B2BE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		3802D141308F1B6D00C5B2BE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3802D120308F1B6D00C5B2BE = {
+			isa = PBXGroup;
+			children = (
+				3802D12B308F1B6D00C5B2BE /* Tempo */,
+				3802D148308F1B6D00C5B2BE /* Tempo Extension */,
+				3802D12A308F1B6D00C5B2BE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3802D12A308F1B6D00C5B2BE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3802D129308F1B6D00C5B2BE /* Tempo.app */,
+				3802D144308F1B6D00C5B2BE /* Tempo Extension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3802D12B308F1B6D00C5B2BE /* Tempo */ = {
+			isa = PBXGroup;
+			children = (
+				3802D12C308F1B6D00C5B2BE /* AppDelegate.swift */,
+				3802D138308F1B6D00C5B2BE /* ViewController.swift */,
+				3802D13A308F1B6D00C5B2BE /* Main.storyboard */,
+				3802D13D308F1B6D00C5B2BE /* Assets.xcassets */,
+				3802D13F308F1B6D00C5B2BE /* Info.plist */,
+				3802D12E308F1B6D00C5B2BE /* Resources */,
+			);
+			path = Tempo;
+			sourceTree = "<group>";
+		};
+		3802D12E308F1B6D00C5B2BE /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3802D12F308F1B6D00C5B2BE /* Main.html */,
+				3802D132308F1B6D00C5B2BE /* Icon.png */,
+				3802D134308F1B6D00C5B2BE /* Style.css */,
+				3802D136308F1B6D00C5B2BE /* Script.js */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		3802D148308F1B6D00C5B2BE /* Tempo Extension */ = {
+			isa = PBXGroup;
+			children = (
+				3802D155308F1B6D00C5B2BE /* Resources */,
+				3802D149308F1B6D00C5B2BE /* SafariWebExtensionHandler.swift */,
+				3802D14B308F1B6D00C5B2BE /* Info.plist */,
+			);
+			path = "Tempo Extension";
+			sourceTree = "<group>";
+		};
+		3802D155308F1B6D00C5B2BE /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3802D156308F1B6D00C5B2BE /* popup.js */,
+				3802D157308F1B6D00C5B2BE /* background.js */,
+				3802D158308F1B6D00C5B2BE /* popup.html */,
+				3802D159308F1B6D00C5B2BE /* icons */,
+				3802D15A308F1B6D00C5B2BE /* manifest.json */,
+				3802D15B308F1B6D00C5B2BE /* popup.css */,
+				3802D15C308F1B6D00C5B2BE /* service-worker.js */,
+				3802D15D308F1B6D00C5B2BE /* content.js */,
+				3802D15E308F1B6D00C5B2BE /* shared.js */,
+			);
+			name = Resources;
+			path = "Tempo Extension";
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3802D128308F1B6D00C5B2BE /* Tempo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3802D152308F1B6D00C5B2BE /* Build configuration list for PBXNativeTarget "Tempo" */;
+			buildPhases = (
+				3802D125308F1B6D00C5B2BE /* Sources */,
+				3802D126308F1B6D00C5B2BE /* Frameworks */,
+				3802D127308F1B6D00C5B2BE /* Resources */,
+				3802D151308F1B6D00C5B2BE /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3802D147308F1B6D00C5B2BE /* PBXTargetDependency */,
+			);
+			name = Tempo;
+			productName = Tempo;
+			productReference = 3802D129308F1B6D00C5B2BE /* Tempo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3802D143308F1B6D00C5B2BE /* Tempo Extension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3802D14E308F1B6D00C5B2BE /* Build configuration list for PBXNativeTarget "Tempo Extension" */;
+			buildPhases = (
+				3802D140308F1B6D00C5B2BE /* Sources */,
+				3802D141308F1B6D00C5B2BE /* Frameworks */,
+				3802D142308F1B6D00C5B2BE /* Resources */,
+			);
+			buildRules = (
+			);
+			name = "Tempo Extension";
+			productName = "Tempo Extension";
+			productReference = 3802D144308F1B6D00C5B2BE /* Tempo Extension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3802D121308F1B6D00C5B2BE /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2710;
+				TargetAttributes = {
+					3802D128308F1B6D00C5B2BE = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					3802D143308F1B6D00C5B2BE = {
+						CreatedOnToolsVersion = 27.1;
+					};
+				};
+			};
+			buildConfigurationList = 3802D124308F1B6D00C5B2BE /* Build configuration list for PBXProject "Tempo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3802D120308F1B6D00C5B2BE;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3802D12A308F1B6D00C5B2BE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3802D128308F1B6D00C5B2BE /* Tempo */,
+				3802D143308F1B6D00C5B2BE /* Tempo Extension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3802D127308F1B6D00C5B2BE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				3802D133308F1B6D00C5B2BE /* Icon.png in Resources */,
+				3802D13C308F1B6D00C5B2BE /* Main.storyboard in Resources */,
+				3802D137308F1B6D00C5B2BE /* Script.js in Resources */,
+				3802D131308F1B6D00C5B2BE /* Main.html in Resources */,
+				3802D13E308F1B6D00C5B2BE /* Assets.xcassets in Resources */,
+				3802D135308F1B6D00C5B2BE /* Style.css in Resources */,
+			);
+		};
+		3802D142308F1B6D00C5B2BE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+				3802D166308F1B6D00C5B2BE /* content.js in Resources */,
+				3802D167308F1B6D00C5B2BE /* shared.js in Resources */,
+				3802D165308F1B6D00C5B2BE /* service-worker.js in Resources */,
+				3802D160308F1B6D00C5B2BE /* background.js in Resources */,
+				3802D162308F1B6D00C5B2BE /* icons in Resources */,
+				3802D164308F1B6D00C5B2BE /* popup.css in Resources */,
+				3802D163308F1B6D00C5B2BE /* manifest.json in Resources */,
+				3802D161308F1B6D00C5B2BE /* popup.html in Resources */,
+				3802D15F308F1B6D00C5B2BE /* popup.js in Resources */,
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3802D125308F1B6D00C5B2BE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				3802D139308F1B6D00C5B2BE /* ViewController.swift in Sources */,
+				3802D12D308F1B6D00C5B2BE /* AppDelegate.swift in Sources */,
+			);
+		};
+		3802D140308F1B6D00C5B2BE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+				3802D14A308F1B6D00C5B2BE /* SafariWebExtensionHandler.swift in Sources */,
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3802D147308F1B6D00C5B2BE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3802D143308F1B6D00C5B2BE /* Tempo Extension */;
+			targetProxy = 3802D146308F1B6D00C5B2BE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		3802D12F308F1B6D00C5B2BE /* Main.html */ = {
+			isa = PBXVariantGroup;
+			children = (
+				3802D130308F1B6D00C5B2BE /* Base */,
+			);
+			name = Main.html;
+			sourceTree = "<group>";
+		};
+		3802D13A308F1B6D00C5B2BE /* Main.storyboard */ = {
+			isa = PBXVariantGroup;
+			children = (
+				3802D13B308F1B6D00C5B2BE /* Base */,
+			);
+			name = Main.storyboard;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		3802D14C308F1B6D00C5B2BE /* Debug configuration for PBXProject "Tempo" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3802D14D308F1B6D00C5B2BE /* Release configuration for PBXProject "Tempo" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		3802D14F308F1B6D00C5B2BE /* Debug configuration for PBXNativeTarget "Tempo Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = FD9FK9YS95;
+				CURRENT_PROJECT_VERSION = 4;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Tempo Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tempo Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.0.3;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.akash.tempo.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		3802D150308F1B6D00C5B2BE /* Release configuration for PBXNativeTarget "Tempo Extension" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = FD9FK9YS95;
+				CURRENT_PROJECT_VERSION = 4;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Tempo Extension/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tempo Extension";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MARKETING_VERSION = 1.0.3;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.akash.tempo.Extension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		3802D153308F1B6D00C5B2BE /* Debug configuration for PBXNativeTarget "Tempo" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = FD9FK9YS95;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 4;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Tempo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Tempo;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.3;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.akash.tempo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		3802D154308F1B6D00C5B2BE /* Release configuration for PBXNativeTarget "Tempo" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = FD9FK9YS95;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 4;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Tempo/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Tempo;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = Main;
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0.3;
+				OTHER_LDFLAGS = (
+					"-framework",
+					SafariServices,
+					"-framework",
+					WebKit,
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.akash.tempo;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3802D124308F1B6D00C5B2BE /* Build configuration list for PBXProject "Tempo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3802D14C308F1B6D00C5B2BE /* Debug configuration for PBXProject "Tempo" */,
+				3802D14D308F1B6D00C5B2BE /* Release configuration for PBXProject "Tempo" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		3802D14E308F1B6D00C5B2BE /* Build configuration list for PBXNativeTarget "Tempo Extension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3802D14F308F1B6D00C5B2BE /* Debug configuration for PBXNativeTarget "Tempo Extension" */,
+				3802D150308F1B6D00C5B2BE /* Release configuration for PBXNativeTarget "Tempo Extension" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		3802D152308F1B6D00C5B2BE /* Build configuration list for PBXNativeTarget "Tempo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3802D153308F1B6D00C5B2BE /* Debug configuration for PBXNativeTarget "Tempo" */,
+				3802D154308F1B6D00C5B2BE /* Release configuration for PBXNativeTarget "Tempo" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3802D121308F1B6D00C5B2BE /* Project object */;
+	validationLevel = 1;
+}

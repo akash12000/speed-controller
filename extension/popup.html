@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Tempo · Video speed</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="shared.js" defer></script>
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main class="popup" aria-label="Tempo video speed controller">
+      <header class="header">
+        <div class="brand">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none"><path d="M7 7.5v13M14 4.5v19M21 9.5v9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+          </span>
+          <div><h1>Tempo</h1><p>Video playback</p></div>
+        </div>
+        <label class="switch master-switch" title="Enable Tempo">
+          <input id="enabled" type="checkbox" switch checked aria-label="Enable Tempo">
+          <span class="switch-track" aria-hidden="true"></span>
+        </label>
+      </header>
+
+      <section class="site" aria-label="Current website">
+        <span class="site-dot" id="site-dot" aria-hidden="true"></span>
+        <span class="hostname" id="hostname">Connecting to Safari…</span>
+        <span class="video-count" id="video-count">—</span>
+      </section>
+
+      <section class="speed-section" aria-labelledby="speed-heading">
+        <h2 id="speed-heading">Playback speed</h2>
+        <div class="speed-control">
+          <button class="step-button" id="decrease" type="button" aria-label="Decrease playback speed" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <div class="speed-display"><output id="speed-value" for="speed-slider custom-speed">1.00</output><span aria-hidden="true">×</span></div>
+          <button class="step-button" id="increase" type="button" aria-label="Increase playback speed" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12M12 6v12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <p class="speed-caption" id="speed-caption">Normal speed, naturally.</p>
+        <div class="slider-wrap">
+          <label class="sr-only" for="speed-slider">Playback speed</label>
+          <input id="speed-slider" type="range" min="0.25" max="8" step="0.05" value="1" disabled>
+          <div class="range-labels"><span>0.25×</span><button type="button" id="reset" disabled>Reset to 1×</button><span>8×</span></div>
+        </div>
+        <div class="presets" role="group" aria-label="Speed presets">
+          <button type="button" data-speed="0.5" aria-pressed="false" disabled>0.5×</button>
+          <button type="button" data-speed="1" aria-pressed="true" disabled>1×</button>
+          <button type="button" data-speed="1.25" aria-pressed="false" disabled>1.25×</button>
+          <button type="button" data-speed="1.5" aria-pressed="false" disabled>1.5×</button>
+          <button type="button" data-speed="2" aria-pressed="false" disabled>2×</button>
+          <button type="button" data-speed="3" aria-pressed="false" disabled>3×</button>
+        </div>
+        <form id="custom-form" class="custom-form">
+          <label for="custom-speed">Custom speed</label>
+          <div class="custom-input"><input id="custom-speed" name="speed" type="number" inputmode="decimal" min="0.25" max="8" step="0.01" value="1.00" required disabled><span aria-hidden="true">×</span></div>
+          <button type="submit" id="apply" disabled>Apply</button>
+        </form>
+        <p class="feedback" id="feedback" role="status" aria-live="polite">Looking for videos on this page…</p>
+      </section>
+
+      <section class="preferences" aria-label="Playback preferences">
+        <label class="preference">
+          <span><span class="preference-title">Remember website speeds</span><span class="preference-description">Pick up at your preferred speed</span></span>
+          <span class="switch"><input id="rememberSpeed" type="checkbox" switch checked disabled><span class="switch-track" aria-hidden="true"></span></span>
+        </label>
+        <label class="preference">
+          <span><span class="preference-title">Keep voices natural</span><span class="preference-description">Preserve audio pitch</span></span>
+          <span class="switch"><input id="preservePitch" type="checkbox" switch checked disabled><span class="switch-track" aria-hidden="true"></span></span>
+        </label>
+        <label class="preference">
+          <span><span class="preference-title">Floating video controls</span><span class="preference-description">Adjust speed right on the video</span></span>
+          <span class="switch"><input id="showController" type="checkbox" switch checked disabled><span class="switch-track" aria-hidden="true"></span></span>
+        </label>
+      </section>
+
+      <footer class="footer">
+        <details id="shortcuts">
+          <summary>Keyboard shortcuts <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m5.5 6.5 2.5 2.5 2.5-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <dl class="shortcut-list">
+            <div><dt>Slower / faster by 0.1×</dt><dd><kbd>S</kbd><span> / </span><kbd>D</kbd></dd></div>
+            <div><dt>Reset speed</dt><dd><kbd>⌥ \</kbd></dd></div>
+            <div><dt>Toggle floating controls</dt><dd><kbd>⌥ S</kbd></dd></div>
+          </dl>
+          <label class="shortcut-option"><input id="shortcutsEnabled" type="checkbox" checked disabled>Enable keyboard shortcuts</label>
+        </details>
+        <button type="button" class="default-button" id="set-default" title="Use this speed on websites without a saved speed" disabled>Make default</button>
+      </footer>
+    </main>
+  </body>
+</html>

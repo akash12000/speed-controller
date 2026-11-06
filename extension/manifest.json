@@ -1,0 +1,62 @@
+{
+  "manifest_version": 3,
+  "name": "Tempo — Video Speed Controller",
+  "short_name": "Tempo",
+  "version": "1.0.3",
+  "description": "Watch at your pace. Custom video speed, website memory, floating controls, and keyboard shortcuts for Safari.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "scripts": [
+      "shared.js",
+      "background.js"
+    ],
+    "service_worker": "service-worker.js",
+    "persistent": false
+  },
+  "action": {
+    "default_title": "Tempo — Video Speed",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/toolbar-16.png",
+      "32": "icons/toolbar-32.png",
+      "64": "icons/toolbar-64.png"
+    }
+  },
+  "icons": {
+    "48": "icons/tempo-48.png",
+    "96": "icons/tempo-96.png",
+    "128": "icons/tempo-128.png",
+    "256": "icons/tempo-256.png",
+    "512": "icons/tempo-512.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "shared.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'"
+  },
+  "browser_specific_settings": {
+    "safari": {
+      "strict_min_version": "16.4"
+    }
+  }
+}
