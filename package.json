@@ -3,17 +3,19 @@
   "version": "1.0.3",
   "private": true,
   "description": "Custom video playback speed for Safari.",
+  "repository": "github:akash12000/speed-controller",
   "scripts": {
     "check": "node scripts/check.mjs",
     "test": "node --test tests/*.test.mjs",
     "package": "node scripts/package.mjs",
-    "safari:project": "bash scripts/create-safari-project.sh",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "bump": "node scripts/bump-version.mjs",
+    "safari:install": "bash scripts/install-safari-app.sh"
   },
   "devDependencies": {
-    "playwright": "^1.58.0"
+    "playwright": "^1.65.0"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }

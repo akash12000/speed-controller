@@ -32,7 +32,8 @@ async function startServer() {
 for (const [name, engine] of [['WebKit', webkit], ['Chromium', chromium]]) {
   test(`${name}: real video and popup integration`, {timeout: 120_000}, async (t) => {
     const {server, url} = await startServer();
-    const browser = await engine.launch({headless: true});
+    // Close the server if the browser can't start (for example, browsers not installed); otherwise the run hangs.
+    const browser = await engine.launch({headless: true}).catch((error) => {server.close(); throw error;});
     t.after(async () => {await browser.close(); await new Promise((resolve) => server.close(resolve));});
 
     async function openVideo({beforeContent} = {}) {
@@ -274,7 +275,7 @@ test('Chromium: installed extension messaging, frame control, memory, and pause'
   const context = await chromium.launchPersistentContext(profile, {
     channel: 'chromium', headless: true,
     args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
-  });
+  }).catch(async (error) => {server.close(); await rm(profile, {recursive: true, force: true}); throw error;});
   t.after(async () => {
     await context.close();
     await new Promise((resolve) => server.close(resolve));

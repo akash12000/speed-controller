@@ -1,8 +1,10 @@
+# Dependencies and generated output
 node_modules/
 dist/
-safari-project/**/xcuserdata/
-safari-project/**/build/
-artifacts/*
-!artifacts/.gitkeep
-.DS_Store
+build/
 
+# Xcode per-user state
+xcuserdata/
+
+# macOS
+.DS_Store

@@ -1,83 +1,93 @@
 # Tempo for Safari
 
-A Safari extension with native-style controls that follow the system’s light or dark appearance. No account, runtime dependencies, analytics, or network services.
+Watch videos at your pace. Tempo is a Safari extension that sets any playback speed from 0.25× to 8×, remembers your speed for each website, and adds floating controls and keyboard shortcuts. It follows the system's light or dark appearance and has no account, analytics, dependencies, or network requests.
 
-## Installed on this Mac
+## Install on a Mac
 
-The signed app is installed at `/Applications/Tempo.app`, using the Apple Development identity for the Personal Team. Safari has it enabled in the Personal and Myelin profiles with unsigned extensions disabled. The old temporary copy is disabled. This app installation has no temporary-extension 24-hour limit and is retained across Safari restarts.
-
-Xcode 27.1 is installed. The generated native project is `safari-project/Tempo/Tempo.xcodeproj`; both targets use automatic signing with the Personal Team. The development certificate is valid through October 26, 2027; re-signing may be necessary after its expiration. There is no embedded short-lived provisioning profile in this macOS app. No paid developer enrollment was made.
-
-## Temporary installation on another Mac (Safari 27)
-
-1. In **Safari → Settings → Advanced**, enable **Show features for web developers**.
-2. Open **Settings → Developer** and choose **Add Temporary Extension…**. Safari may ask you to authenticate to allow this unsigned development extension.
-3. Select this project's **extension** folder, or select **dist/Tempo-Safari-1.0.3.zip**.
-4. Enable Tempo under **Settings → Extensions**. Allow it on the video websites you choose, then reload any tabs that were already open.
-5. Open a video and click **Tempo** in Safari's toolbar, or move the pointer over the video to reveal its floating controls.
-
-Temporary extensions expire after **24 hours or when Safari quits**. Load it again to continue. For a lasting installation, package and sign a containing app with Xcode, as described below. [Apple's installation instructions](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
-
-## Use
-
-- Enter any speed from **0.25× to 8×** in hundredth increments; choose a preset; use the slider; or press **− / +** for 0.1× steps.
-- **Remember website speeds** saves your chosen speed separately for each hostname. Embedded players use the containing page's hostname. This preference applies across websites.
-- **Keep voices natural** preserves audio pitch when the video player supports it.
-- **Floating video controls** adds a small controller that appears on hover, focus, and speed changes. Enter a custom value and press Return, or use the buttons. S/D speed feedback appears once on the active visible video; hidden players and embedded frames do not echo the preview.
-- **Make default** uses the current speed for websites without a remembered preference.
-- The top toggle pauses Tempo and restores each video's original playback rate and pitch settings. Resume it to apply your chosen speed again.
-
-| Mac shortcut | Action |
-| --- | --- |
-| `S` | Slower by 0.1× |
-| `D` | Faster by 0.1× |
-| Option + `\` | Reset to 1× |
-| Option + S | Show/hide floating controls |
-
-Shortcuts apply when the page contains a video and focus is outside a text field. They can be disabled in the popup. The original Option + `[` / `]` shortcuts also remain available. Your selected speed applies to the videos in the current tab, including frames with website permission. A saved website speed also applies to future tabs on that website.
-
-## Player limitations
-
-Tempo controls standard HTML video elements, including videos added dynamically and inside open shadow roots. Some live streams, protected players, or websites restrict playback speed; Tempo shows the actual rate and a warning if the player keeps rejecting your choice. It retries only a few times to avoid a feedback loop. Closed shadow roots and browser-owned media interfaces cannot be controlled from the page. In Safari's native video-only fullscreen, use the toolbar or shortcuts because the floating page controls may be hidden.
-
-Safari's built-in pages and local files are outside the extension's scope. Cross-origin embedded videos may need permission for both the website and its video host. On an existing tab, reload after granting access or loading the extension.
-
-## Build a lasting Safari app
-
-The extension targets **Safari 16.4 or later**. Safari versions without temporary folder installation require an app packaged with full Xcode. This Mac already has the signed app and full Xcode installed; these instructions also cover rebuilding or setting up another Mac.
-
-After installing and selecting full Xcode:
+You need **macOS 12 or later with Safari 16.4+** and **Xcode** (free from the App Store). Open Xcode once after installing it, and sign in under **Xcode → Settings → Accounts** with your Apple ID. A free account works.
 
 ```sh
-npm run safari:project
+git clone https://github.com/akash12000/speed-controller.git
+cd speed-controller
+./scripts/install-safari-app.sh
 ```
 
-The script uses Apple's `safari-web-extension-packager`, falling back to its older name `safari-web-extension-converter`. It creates `safari-project/` and references the original extension files. Open the generated Xcode project, select your development team and app scheme, and build/run the app. Enable Tempo in Safari. Distribution requires the appropriate Apple signing and distribution setup. [Apple's packaging guide](https://developer.apple.com/documentation/safariservices/packaging-a-web-extension-for-safari).
+The script builds and signs `Tempo.app`, installs it in `/Applications`, and opens it once so Safari registers the extension. Then:
 
-## Development and verification
+1. In Safari, open **Settings → Extensions** and turn on **Tempo**.
+2. Allow it on the websites you want (or on all websites), and reload tabs that were already open.
+3. Click **Tempo** in the toolbar on a page with a video, or hover over the video for the floating controls.
 
-Node 20+ is needed only for development. Safari loads the files in `extension/` directly without an npm build.
+**Update:** `git pull && ./scripts/install-safari-app.sh`. Safari keeps Tempo enabled and your settings.
+
+**Signing with a different Apple account:** the project is set up for team `FD9FK9YS95`. To use another team, pass its 10-character ID, which you can find in Xcode → Settings → Accounts:
+
+```sh
+TEAM_ID=ABCDE12345 ./scripts/install-safari-app.sh
+```
+
+Free development certificates last about a year. If Safari stops loading Tempo after that, run the script again.
+
+### Try it without Xcode
+
+Safari can load the extension temporarily, until it quits or for 24 hours:
+
+1. In **Safari → Settings → Advanced**, turn on **Show features for web developers**.
+2. In **Settings → Developer**, choose **Add Temporary Extension…** and select the `extension` folder.
+3. Turn on Tempo in **Settings → Extensions**.
+
+## Using Tempo
+
+- **Speed:** type any speed from 0.25× to 8× (to the hundredth), pick a preset, drag the slider, or use **− / +** for 0.1× steps.
+- **Remember website speeds** saves a speed per website. Embedded players use the page's website.
+- **Make default** uses the current speed on websites without a saved speed.
+- **Keep voices natural** preserves audio pitch where the player supports it.
+- **Floating video controls** shows a small speed control on the video when you hover, focus, or change speed.
+- The **top switch** pauses Tempo and restores each video's original speed and pitch.
+
+| Shortcut | Action |
+| --- | --- |
+| `S` / `D` | Slower / faster by 0.1× |
+| `⌥ \` | Reset to 1× |
+| `⌥ S` | Show or hide floating controls |
+| `⌥ [` / `⌥ ]` | Slower / faster (alternate keys) |
+
+Shortcuts work when the page has a video and you aren't typing in a text field. You can turn them off under **Keyboard shortcuts** in the popup.
+
+**Limitations:** Tempo controls standard HTML video, including videos added later and players inside open shadow roots. Some live streams and protected players reject speed changes; Tempo then shows the actual speed and a warning. Closed shadow roots, Safari's own pages, and local files are out of reach. In native video-only fullscreen, use the toolbar button or shortcuts. Videos embedded from another site may need permission for that site too.
+
+## Development
+
+Safari loads `extension/` as is: there is no build step. Development tools need **Node 22+**.
 
 ```sh
 npm ci
 npx playwright install webkit chromium
-npm run check
-npm test
-npm run package
+npm run check && npm test
 ```
 
-Tests exercise the background's settings, tab/frame routing, website memory, and session recovery; real WebKit and Chromium video playback; popup interactions; and a complete Chromium extension flow. The signed Safari extension has also been installed and its toolbar popup verified on this Mac with unsigned extensions disabled.
+| Command | What it does |
+| --- | --- |
+| `npm run check` | Validates the manifest, files, syntax, popup CSP, version agreement, and Xcode file references |
+| `npm test` | Unit tests plus real WebKit and Chromium tests of video playback, the popup, and the installed extension |
+| `npm run safari:install` | Same as `./scripts/install-safari-app.sh` |
+| `npm run package` | Creates `dist/Tempo-Safari-<version>.zip` for temporary installs |
+| `npm run icons` | Regenerates PNG icons from `extension/icons/*.svg` |
+| `npm run bump -- 1.2.3` | Sets the version in `package.json`, `manifest.json`, and Xcode, and increments the build number |
 
-`npm run package` creates `dist/Tempo-Safari-1.0.3.zip` with `manifest.json` at its root. `npm run icons` regenerates the bundled PNG icons from the SVG using WebKit.
+The Xcode project references the files in `extension/` directly rather than copying them. After you edit them, reinstall to test in Safari, or use a temporary extension. If you **add a file** to `extension/`, also add it to the *Tempo Extension* target in Xcode; `npm run check` reports any you miss.
+
+**Releasing:** run `npm run bump -- <version>`, then `npm run check && npm test`, commit, and reinstall. GitHub Actions runs the checks and tests on every push.
+
+## Project layout
+
+```
+extension/       The Safari web extension: manifest, background, content script, popup, icons
+safari-project/  Xcode project for the Tempo app that contains and signs the extension
+scripts/         Install, check, package, version bump, and icon generation
+tests/           Node unit tests, Playwright browser tests, and fixtures
+```
 
 ## Privacy and permissions
 
-All settings stay in Safari's local extension storage. Website hostnames are saved when you choose a speed with website memory enabled. Tempo requests `storage`, `activeTab`, and HTTP/HTTPS website access so it can discover videos and adjust their playback; Safari lets you grant access only to chosen websites. It sends no page content, playback history, settings, or other information to a server. Test-only browser shims and video fixtures are outside the packaged extension.
-
-## Files
-
-- `extension/`: Safari-ready manifest, background scripts, popup, video controller, and icons.
-- `scripts/`: validation, packaging, icon regeneration, and optional Xcode project creation.
-- `tests/`: automated checks and a small locally generated test video.
-- `artifacts/`: visual verification screenshots.
-- `dist/`: installable temporary-extension ZIP produced by the package command.
+Settings stay in Safari's local extension storage. Website hostnames are saved only when you set a speed with website memory on. Tempo asks for `storage`, `activeTab`, and website access so it can find videos and change their speed. Safari lets you limit access to the websites you choose. Nothing is sent anywhere.
