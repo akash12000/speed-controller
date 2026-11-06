@@ -4,10 +4,15 @@ Watch videos at your pace. Tempo is a Safari extension that sets any playback sp
 
 ## Install on a Mac
 
-You need **macOS 12 or later with Safari 16.4+** and **Xcode** (free from the App Store). Open Xcode once after installing it, and sign in under **Xcode → Settings → Accounts** with your Apple ID. A free account works.
+You need:
+
+- **macOS 12 or later with Safari 16.4+**
+- **Xcode**, free from the App Store. Open it once after installing, then sign in under **Xcode → Settings → Accounts** with your Apple ID (a free account works).
+- **GitHub CLI**, to download this private repo: `brew install gh`, or use the installer from [cli.github.com](https://cli.github.com).
 
 ```sh
-git clone https://github.com/akash12000/speed-controller.git
+gh auth login
+gh repo clone akash12000/speed-controller
 cd speed-controller
 ./scripts/install-safari-app.sh
 ```
